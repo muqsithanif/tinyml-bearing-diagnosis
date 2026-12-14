@@ -17,7 +17,7 @@ Running the diagnosis on the sensor node itself is the TinyML predictive-mainten
 | P2 | At 16 kHz the features beat the CNN (0.671 vs. 0.567). At 4 kHz the CNN does about as well (0.665 ± 0.037), but its seed spread is about three times larger and it needs a 20.7 KB arena instead of 1.2 KB. |
 | P3 | int8 quantization changes macro-F1 by at most 0.007 in any configuration. On 64 replayed windows the firmware gives the same class as PC TFLite every time. |
 | P4 | The feature model is best at 16 kHz and loses 0.14 at 4 kHz. The CNN is best at 4 kHz. At 64 kHz both reach about 0.62. |
-| P5 | A 20 s broker outage loses no results. A stalled task is reset by the watchdog after 9.8 s, and the sequence numbers continue after the reset. |
+| P5 | A 20 s broker outage loses no results. A stalled task is reset by the watchdog after 9.9 s, and the sequence numbers continue after the reset. |
 | — | A random window split, as used in much of the literature, reports 0.837 (MLP) and 0.917 (CNN) on the same data. That is 0.17 and 0.35 higher than splitting by bearing, and it ranks the two models the other way round. |
 
 The deployed model (`extended_feature_mlp_fs16000`) is the extended configuration with the highest mean macro-F1. It was chosen after the test results were known, so its score is slightly optimistic for a model selected this way.
@@ -112,9 +112,9 @@ One QEMU run of `firmware/system_test/test_node.py` with the deployed model `ext
 | Phase | What the test does | Result |
 |---|---|---|
 | Equivalence | Compare the first 64 results from the node with PC TFLite on the same windows | 64/64 same class; largest probability difference 0 |
-| Link outage | Close the proxy for 20.2 s, then reopen it | 165 results with no gap in sequence numbers and no duplicates; queue peaked at 76 of 96 entries; nothing dropped |
-| Watchdog | Send a command that makes the processing task stop feeding the watchdog | Reset after 9.8 s, reported as `task_wdt`; sequence numbers continue (164 → 165); first new result 23.9 s after the stall |
-| Memory | Status messages during the run | Lowest free heap 106,440 B; tensor arena used 1,164 B |
+| Link outage | Close the proxy for 21.1 s, then reopen it | 170 results with no gap in sequence numbers and no duplicates; queue peaked at 80 of 96 entries; nothing dropped |
+| Watchdog | Send a command that makes the processing task stop feeding the watchdog | Reset after 9.9 s, reported as `task_wdt`; sequence numbers continue (169 → 170); first new result 12.7 s after the stall |
+| Memory | Status messages during the run | Lowest free heap 104,724 B; tensor arena used 1,164 B |
 
 MQTT QoS 1 delivers at least once (Mishra & Kertész, 2020), so duplicates are possible after a reconnect. The subscriber removes them by (boot, seq); none occurred in this run.
 
@@ -169,13 +169,21 @@ bash scripts/measure_device.sh extended_feature_mlp_fs16000:8192 extended_raw_cn
 python scripts/device_table.py
 ```
 
+### Live demo
+
+```bash
+bash scripts/demo.sh      # needs tmux; BUILD=<dir> if the firmware was built elsewhere
+```
+
+One tmux window shows the firmware log, the virtual sensor and the results next to the true class. Keys in the results pane: `c` cuts the network link, `r` restores it, `h` hangs the processing task, `q` quits. `idf.py qemu` disables the emulated watchdogs by default; the script turns them back on.
+
 ## Limitations
 
 - **Timing:** QEMU does not model the ESP32's timing, a known limit of firmware re-hosting (Wright et al., 2021). Memory figures and instruction counts are exact. Instruction counts are measured with `-icount`, where virtual time advances once per executed instruction. Times derived from them are lower bounds, because cache misses and pipeline stalls are not modelled. Real latency has to be measured on a board.
 - **Data:** signals come from one laboratory test rig and one bearing type. A model trained here does not transfer to other machines without new data.
 - **Sampling rate:** resampling 64 kHz recordings to 16 or 4 kHz is not the same as using a MEMS accelerometer, which has a different frequency response and noise. P4 shows a trend, not a sensor specification.
 - **Sensor input:** the virtual sensor delivers calibrated float samples and the shaft speed taken from the operating setting. A real node needs a tachometer or drive signal, or a speed estimate.
-- **Store-and-forward:** the queue is kept in RTC memory, which is meant to survive a software or watchdog reset but not a power loss. Restoring a non-empty queue after a reset is not covered by the system test.
+- **Store-and-forward:** the queue is kept in RTC memory, which is meant to survive a software or watchdog reset but not a power loss. Restoring a non-empty queue after a reset is not covered by the system test. The queue holds results, not raw signals: a window that was received but not yet diagnosed when the node resets is lost, and the count of missing results does not show it.
 
 ## References
 

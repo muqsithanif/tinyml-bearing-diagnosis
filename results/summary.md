@@ -50,24 +50,24 @@ Per-bearing window accuracy (mean over seeds):
   "max_abs_prob_diff": 0.0
  },
  "outage": {
-  "seconds": 20.2,
-  "results_total": 165,
+  "seconds": 21.1,
+  "results_total": 170,
   "missing_seq": [],
   "duplicates": 0,
-  "max_queue_depth_reported": 76,
+  "max_queue_depth_reported": 80,
   "dropped_reported": 0
  },
  "watchdog": {
-  "stall_to_reset_s": 9.8,
-  "stall_to_first_new_result_s": 23.9,
+  "stall_to_reset_s": 9.9,
+  "stall_to_first_new_result_s": 12.7,
   "reset_reason_after": "task_wdt",
   "restored_from_rtc": 0,
-  "last_seq_before": 164,
-  "first_seq_after": 165
+  "last_seq_before": 169,
+  "first_seq_after": 170
  },
  "resources": {
-  "heap_free": 114812,
-  "heap_min": 106440,
+  "heap_free": 108528,
+  "heap_min": 104724,
   "arena_used": 1164
  }
 }

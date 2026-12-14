@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import select
 import socket
 import struct
 import sys
@@ -74,6 +75,19 @@ def recv_exact(conn, k):
     return buf
 
 
+def wait_ack(conn, srv):
+    """Wait for the node's acknowledgement, or for a new connection that replaces this one.
+
+    A node that resets does not close its TCP connection, so the old one can look alive for
+    a long time. A pending new connection means the node has restarted.
+    """
+    readable, _, _ = select.select([conn, srv], [], [])
+    if conn not in readable:
+        raise ConnectionError("node opened a new connection")
+    if recv_exact(conn, 1) != b"A":
+        raise ConnectionError("bad ack")
+
+
 def main():
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
@@ -121,8 +135,7 @@ def main():
                     t0 = time.monotonic()
                     conn.sendall(struct.pack("<4sIIfI", b"BRG1", wid, k, shaft, flags)
                                  + np.ascontiguousarray(samples, dtype="<f4").tobytes())
-                    if recv_exact(conn, 1) != b"A":
-                        raise ConnectionError("bad ack")
+                    wait_ack(conn, srv)
                     pos += 1
                     if row and (row["window_id"] + 1) % 50 == 0:
                         print(f"sent {row['window_id'] + 1} windows", flush=True)
