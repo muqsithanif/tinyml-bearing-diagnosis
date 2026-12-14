@@ -1,0 +1,3 @@
+I (63394) node: status {"boot":1,"reset":"power_on","uptime_s":61,"heap_free":205764,"heap_min":195528,"arena_used":1164,"windows":24,"queue":0,"queue_max":4,"dropped":0,"restored":0,"ccount_cal":481,"ccount_dsp":236902,"ccount_inf":4919}
+I (68394) node: status {"boot":1,"reset":"power_on","uptime_s":66,"heap_free":205764,"heap_min":195528,"arena_used":1164,"windows":24,"queue":0,"queue_max":4,"dropped":0,"restored":0,"ccount_cal":481,"ccount_dsp":236902,"ccount_inf":4919}
+I (73394) node: status {"boot":1,"reset":"power_on","uptime_s":71,"heap_free":205764,"heap_min":195528,"arena_used":1164,"windows":24,"queue":0,"queue_max":4,"dropped":0,"restored":0,"ccount_cal":481,"ccount_dsp":236902,"ccount_inf":4919}

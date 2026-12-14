@@ -1,0 +1,62 @@
+[
+ {
+  "run": "extended_feature_mlp_fs16000",
+  "dram_static": 26372,
+  "iram": 54767,
+  "flash_code": 412984,
+  "flash_data": 144616,
+  "image": 623011,
+  "arena_used": 1164,
+  "heap_min": 95332,
+  "instr_dsp": 3732916,
+  "instr_inf": 31891,
+  "ms_lower_bound_dsp": 15.553814687500003,
+  "ms_lower_bound_inf": 0.13287890624999998,
+  "windows": 24
+ },
+ {
+  "run": "extended_feature_mlp_fs4000",
+  "dram_static": 26372,
+  "iram": 54767,
+  "flash_code": 412980,
+  "flash_data": 144616,
+  "image": 623007,
+  "arena_used": 1164,
+  "heap_min": 195528,
+  "instr_dsp": 985532,
+  "instr_inf": 20463,
+  "ms_lower_bound_dsp": 4.10638341995842,
+  "ms_lower_bound_inf": 0.0852643711018711,
+  "windows": 24
+ },
+ {
+  "run": "extended_raw_cnn_fs16000",
+  "dram_static": 116676,
+  "iram": 54767,
+  "flash_code": 446792,
+  "flash_data": 163768,
+  "image": 675971,
+  "arena_used": 28108,
+  "heap_min": 8592,
+  "instr_dsp": 3749837,
+  "instr_inf": 6872873,
+  "ms_lower_bound_dsp": 15.624318996881497,
+  "ms_lower_bound_inf": 28.636972453222455,
+  "windows": 24
+ },
+ {
+  "run": "extended_raw_cnn_fs4000",
+  "dram_static": 116676,
+  "iram": 54767,
+  "flash_code": 446788,
+  "flash_data": 163000,
+  "image": 675199,
+  "arena_used": 20684,
+  "heap_min": 104900,
+  "instr_dsp": 940370,
+  "instr_inf": 2453159,
+  "ms_lower_bound_dsp": 3.918208991683992,
+  "ms_lower_bound_inf": 10.221497661122664,
+  "windows": 24
+ }
+]

@@ -1,0 +1,29 @@
+{
+ "model": "extended_feature_mlp_fs16000",
+ "equivalence": {
+  "windows": 64,
+  "class_agreement": 1.0,
+  "max_abs_prob_diff": 0.0
+ },
+ "outage": {
+  "seconds": 20.2,
+  "results_total": 165,
+  "missing_seq": [],
+  "duplicates": 0,
+  "max_queue_depth_reported": 76,
+  "dropped_reported": 0
+ },
+ "watchdog": {
+  "stall_to_reset_s": 9.8,
+  "stall_to_first_new_result_s": 23.9,
+  "reset_reason_after": "task_wdt",
+  "restored_from_rtc": 0,
+  "last_seq_before": 164,
+  "first_seq_after": 165
+ },
+ "resources": {
+  "heap_free": 114812,
+  "heap_min": 106440,
+  "arena_used": 1164
+ }
+}

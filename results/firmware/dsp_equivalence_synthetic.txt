@@ -1,0 +1,23 @@
+METRIC hp_rel_err case="Snone (synthetic, noise only) 16000 Hz" value=1.592e-06
+METRIC hp_rel_err case="Snone (synthetic, noise only) 4000 Hz" value=4.393e-07
+METRIC hp_rel_err case="Souter (synthetic outer race) 16000 Hz" value=2.288e-06
+METRIC hp_rel_err case="Souter (synthetic outer race) 4000 Hz" value=5.165e-07
+METRIC hp_rel_err case="Sinner (synthetic inner race) 16000 Hz" value=2.329e-06
+METRIC hp_rel_err case="Sinner (synthetic inner race) 4000 Hz" value=1.255e-06
+./main/test_dsp.c:32:high-pass matches scipy sosfilt:PASS
+METRIC spec_rel_err case="Snone (synthetic, noise only) 16000 Hz" value=3.169e-07
+METRIC spec_rel_err case="Snone (synthetic, noise only) 4000 Hz" value=1.441e-07
+METRIC spec_rel_err case="Souter (synthetic outer race) 16000 Hz" value=9.365e-08
+METRIC spec_rel_err case="Souter (synthetic outer race) 4000 Hz" value=1.757e-07
+METRIC spec_rel_err case="Sinner (synthetic inner race) 16000 Hz" value=1.007e-07
+METRIC spec_rel_err case="Sinner (synthetic inner race) 4000 Hz" value=1.300e-07
+./main/test_dsp.c:49:envelope spectrum matches numpy rfft:PASS
+METRIC feat_err case="Snone (synthetic, noise only) 16000 Hz" time_rel=0.000e+00 env_abs=3.576e-07
+METRIC feat_err case="Snone (synthetic, noise only) 4000 Hz" time_rel=0.000e+00 env_abs=1.192e-07
+METRIC feat_err case="Souter (synthetic outer race) 16000 Hz" time_rel=0.000e+00 env_abs=1.431e-06
+METRIC feat_err case="Souter (synthetic outer race) 4000 Hz" time_rel=0.000e+00 env_abs=3.576e-07
+METRIC feat_err case="Sinner (synthetic inner race) 16000 Hz" time_rel=0.000e+00 env_abs=9.537e-07
+METRIC feat_err case="Sinner (synthetic inner race) 4000 Hz" time_rel=0.000e+00 env_abs=1.192e-07
+./main/test_dsp.c:66:13 features match the Python pipeline:PASS
+./main/test_dsp.c:86:characteristic orders of bearing 6203:PASS
+4 Tests 0 Failures 0 Ignored 

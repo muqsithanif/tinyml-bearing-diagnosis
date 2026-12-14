@@ -1,0 +1,32 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements-ci.txt
+      - run: pytest -q
+
+  firmware:
+    runs-on: ubuntu-24.04
+    container: espressif/idf:v5.5.6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build node firmware
+        shell: bash
+        run: |
+          . $IDF_PATH/export.sh
+          cd firmware && idf.py build
+      - name: Build and run DSP tests in QEMU
+        shell: bash
+        run: |
+          . $IDF_PATH/export.sh
+          python $IDF_PATH/tools/idf_tools.py install qemu-xtensa
+          . $IDF_PATH/export.sh
+          pip install pytest-embedded-idf pytest-embedded-qemu
+          cd firmware/test_app && idf.py build
+          pytest pytest_dsp.py --embedded-services idf,qemu --target esp32 -s

@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# firmware build output and generated config
+firmware/build/
+firmware/**/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/**/sdkconfig
+firmware/**/sdkconfig.old
+firmware/managed_components/
+firmware/**/managed_components/
+# dataset and large artifacts stay outside the repo
+data/
+artifacts/**/model.keras
+results/system/expected.json
+results/system/mqtt_log.jsonl
+results/system/virtual_sensor.log

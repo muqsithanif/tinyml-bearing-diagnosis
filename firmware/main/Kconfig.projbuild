@@ -1,0 +1,33 @@
+menu "Bearing node"
+
+config BEARING_NODE_ID
+    string "Node id (MQTT client id and topic prefix)"
+    default "node1"
+
+config BEARING_SENSOR_HOST
+    string "Virtual sensor host"
+    default "10.0.2.2"
+    help
+        10.0.2.2 is the host PC as seen from QEMU user-mode networking.
+
+config BEARING_SENSOR_PORT
+    int "Virtual sensor TCP port"
+    default 5555
+
+config BEARING_BROKER_URI
+    string "MQTT broker URI"
+    default "mqtt://10.0.2.2:1883"
+
+config BEARING_QUEUE_LEN
+    int "Store-and-forward queue length (results kept until PUBACK)"
+    default 96
+    range 8 128
+
+config BEARING_FAULT_INJECTION
+    bool "Accept the 'hang' command (watchdog test only)"
+    default y
+    help
+        Lets the system test stall the processing task on purpose to check that the
+        task watchdog reboots the node. Disable for deployment.
+
+endmenu

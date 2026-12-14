@@ -1,0 +1,23 @@
+METRIC hp_rel_err case="K001 (healthy) 16000 Hz" value=1.823e-06
+METRIC hp_rel_err case="K001 (healthy) 4000 Hz" value=4.229e-07
+METRIC hp_rel_err case="KA04 (outer race, real) 16000 Hz" value=3.168e-06
+METRIC hp_rel_err case="KA04 (outer race, real) 4000 Hz" value=7.462e-07
+METRIC hp_rel_err case="KI18 (inner race, real) 16000 Hz" value=2.996e-06
+METRIC hp_rel_err case="KI18 (inner race, real) 4000 Hz" value=6.888e-07
+./main/test_dsp.c:32:high-pass matches scipy sosfilt:PASS
+METRIC spec_rel_err case="K001 (healthy) 16000 Hz" value=1.180e-07
+METRIC spec_rel_err case="K001 (healthy) 4000 Hz" value=9.097e-08
+METRIC spec_rel_err case="KA04 (outer race, real) 16000 Hz" value=9.336e-08
+METRIC spec_rel_err case="KA04 (outer race, real) 4000 Hz" value=7.810e-08
+METRIC spec_rel_err case="KI18 (inner race, real) 16000 Hz" value=1.710e-07
+METRIC spec_rel_err case="KI18 (inner race, real) 4000 Hz" value=1.006e-07
+./main/test_dsp.c:49:envelope spectrum matches numpy rfft:PASS
+METRIC feat_err case="K001 (healthy) 16000 Hz" time_rel=0.000e+00 env_abs=2.980e-07
+METRIC feat_err case="K001 (healthy) 4000 Hz" time_rel=0.000e+00 env_abs=1.192e-07
+METRIC feat_err case="KA04 (outer race, real) 16000 Hz" time_rel=0.000e+00 env_abs=1.192e-07
+METRIC feat_err case="KA04 (outer race, real) 4000 Hz" time_rel=0.000e+00 env_abs=2.384e-07
+METRIC feat_err case="KI18 (inner race, real) 16000 Hz" time_rel=0.000e+00 env_abs=1.192e-07
+METRIC feat_err case="KI18 (inner race, real) 4000 Hz" time_rel=0.000e+00 env_abs=3.576e-07
+./main/test_dsp.c:66:13 features match the Python pipeline:PASS
+./main/test_dsp.c:86:characteristic orders of bearing 6203:PASS
+4 Tests 0 Failures 0 Ignored 
