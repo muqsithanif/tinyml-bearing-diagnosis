@@ -1,0 +1,5 @@
+# Install into the ESP-IDF v5.5 Python environment.
+# pytest-embedded 2.x calls "esptool merge-bin" (esptool 5 syntax); ESP-IDF v5.5 ships esptool 4.
+pytest-embedded-idf==1.19.0
+pytest-embedded-qemu==1.19.0
+paho-mqtt>=2

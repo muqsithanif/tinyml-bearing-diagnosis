@@ -153,6 +153,7 @@ bash scripts/run_experiments.sh
 python scripts/analyze.py
 
 # 3. firmware DSP tests (ESP-IDF v5.5)
+pip install -r firmware/requirements-test.txt
 (cd firmware/test_app && idf.py build && pytest pytest_dsp.py --embedded-services idf,qemu --target esp32)
 
 # 4. deployed firmware and system test: Mosquitto installed; ports 1883/1884/5555 free.

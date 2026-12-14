@@ -27,6 +27,6 @@ jobs:
           . $IDF_PATH/export.sh
           python $IDF_PATH/tools/idf_tools.py install qemu-xtensa
           . $IDF_PATH/export.sh
-          pip install pytest-embedded-idf pytest-embedded-qemu
+          pip install -r firmware/requirements-test.txt
           cd firmware/test_app && idf.py build
           pytest pytest_dsp.py --embedded-services idf,qemu --target esp32 -s
